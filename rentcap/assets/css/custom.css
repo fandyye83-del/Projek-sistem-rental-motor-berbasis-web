@@ -1,0 +1,152 @@
+/* RentCap Custom Styling — AdminLTE 4 Inspired Theme */
+:root {
+  --rc-sidebar-bg: #212529;
+  --rc-sidebar-border: #343a40;
+  --rc-topbar-bg: #212529;
+  --rc-body-bg: #f4f6f9;
+}
+
+body {
+  background-color: var(--rc-body-bg);
+  font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Navbar & Sidebar Dark matching screenshot */
+.app-header.navbar {
+  background-color: var(--rc-topbar-bg) !important;
+  border-bottom: 1px solid var(--rc-sidebar-border);
+}
+
+.app-header .nav-link,
+.app-header .navbar-brand {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.app-header .nav-link:hover {
+  color: #ffffff !important;
+}
+
+.app-sidebar {
+  background-color: var(--rc-sidebar-bg) !important;
+  border-right: 1px solid var(--rc-sidebar-border);
+}
+
+.sidebar-brand {
+  border-bottom: 1px solid var(--rc-sidebar-border) !important;
+}
+
+.sidebar-menu .nav-link {
+  border-radius: 0.45rem;
+  margin-bottom: 0.2rem;
+  transition: all 0.15s ease;
+}
+
+.sidebar-menu .nav-link.active {
+  background-color: #0d6efd !important;
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+/* AdminLTE Small Boxes (4 KPI Cards) */
+.small-box {
+  border-radius: 0.65rem;
+  position: relative;
+  display: block;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  color: #fff;
+}
+
+.small-box > .inner {
+  padding: 1.15rem 1.25rem;
+  position: relative;
+  z-index: 2;
+}
+
+.small-box h3 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 0.35rem 0;
+  white-space: nowrap;
+}
+
+.small-box p {
+  font-size: 0.95rem;
+  margin-bottom: 0;
+  opacity: 0.92;
+}
+
+.small-box .small-box-icon {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 1;
+  font-size: 3.6rem;
+  color: rgba(0, 0, 0, 0.18);
+  transition: transform 0.25s ease;
+}
+
+.small-box:hover .small-box-icon {
+  transform: scale(1.08);
+}
+
+.small-box > .small-box-footer {
+  position: relative;
+  text-align: center;
+  padding: 6px 0;
+  color: rgba(255, 255, 255, 0.9);
+  display: block;
+  z-index: 2;
+  background: rgba(0, 0, 0, 0.14);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.small-box > .small-box-footer:hover {
+  background: rgba(0, 0, 0, 0.24);
+  color: #fff;
+}
+
+/* Motor Catalog Card */
+.motor-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background: #fff;
+}
+
+.motor-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+}
+
+.motor-thumb {
+  height: 195px;
+  width: 100%;
+  object-fit: cover;
+  background-color: #e9ecef;
+}
+
+/* Print styling untuk Rekap Pendapatan */
+@media print {
+  .app-header,
+  .app-sidebar,
+  .no-print,
+  .app-footer {
+    display: none !important;
+  }
+  .app-wrapper {
+    display: block !important;
+  }
+  .app-main {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .card {
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+  }
+}

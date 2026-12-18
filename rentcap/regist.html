@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Pelanggan — RentCap (Rental Cilacap)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.0.12/index.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.0.0-beta3/dist/css/adminlte.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="assets/css/custom.css" />
+</head>
+<body class="register-page bg-dark">
+  <div class="register-box">
+    <div class="card card-outline card-success shadow-lg">
+      <div class="card-header text-center bg-dark text-white py-3">
+        <a href="index.html" class="text-decoration-none text-white h3 fw-bold mb-0">
+          <span class="badge bg-success me-1">R</span> RentCap Cilacap
+        </a>
+        <div class="small text-secondary mt-1">Pendaftaran Akun Pelanggan Baru</div>
+      </div>
+
+      <div class="card-body register-card-body">
+        <p class="register-box-msg fw-semibold">Isi data diri untuk mulai menyewa motor</p>
+
+        <div id="authAlert" class="alert alert-danger d-none py-2 small"></div>
+
+        <form id="registPageForm">
+          <div class="input-group mb-3">
+            <input type="text" id="regName" class="form-control" placeholder="Nama Lengkap" required />
+            <div class="input-group-text"><span class="bi bi-person"></span></div>
+          </div>
+
+          <div class="input-group mb-3">
+            <input type="email" id="regEmail" class="form-control" placeholder="Email" required />
+            <div class="input-group-text"><span class="bi bi-envelope"></span></div>
+          </div>
+
+          <div class="input-group mb-3">
+            <input type="text" id="regPhone" class="form-control" placeholder="Nomor WhatsApp / HP (08...)" required />
+            <div class="input-group-text"><span class="bi bi-whatsapp"></span></div>
+          </div>
+
+          <div class="input-group mb-3">
+            <input type="password" id="regPassword" class="form-control" placeholder="Password (minimal 6 karakter)" minlength="6" required />
+            <div class="input-group-text"><span class="bi bi-lock-fill"></span></div>
+          </div>
+
+          <div class="d-grid gap-2 mb-3">
+            <button type="submit" id="btnSubmitRegist" class="btn btn-success fw-semibold">
+              <i class="bi bi-person-plus-fill me-1"></i> Daftar Sekarang
+            </button>
+          </div>
+        </form>
+
+        <hr />
+        <div class="d-flex justify-content-between align-items-center small">
+          <a href="login.html" class="text-decoration-none fw-semibold">Sudah punya akun? Masuk</a>
+          <a href="index.html" class="text-muted text-decoration-none"><i class="bi bi-arrow-left"></i> Kembali</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/admin-lte@4.0.0-beta3/dist/js/adminlte.min.js" crossorigin="anonymous"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>

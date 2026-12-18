@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RentCap — Rental Motor Cilacap</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.0.12/index.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.0.0-beta3/dist/css/adminlte.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="assets/css/custom.css" />
+</head>
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+  <div class="app-wrapper">
+    <!-- Top Navbar -->
+    <nav class="app-header navbar navbar-expand">
+      <div class="container-fluid">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button">
+              <i class="bi bi-list fs-5"></i>
+            </a>
+          </li>
+          <li class="nav-item d-none d-md-block">
+            <a href="#" onclick="navigateTo('dashboard'); return false;" class="nav-link">Rental Cilacap</a>
+          </li>
+        </ul>
+
+        <ul class="navbar-nav ms-auto align-items-center gap-2">
+          <li class="nav-item">
+            <a class="nav-link" href="#" data-lte-toggle="fullscreen" title="Layar Penuh">
+              <i data-lte-icon="maximize" class="bi bi-arrows-fullscreen"></i>
+              <i data-lte-icon="minimize" class="bi bi-fullscreen-exit" style="display: none;"></i>
+            </a>
+          </li>
+          <li class="nav-item" id="topbarUserArea">
+            <a href="login.html" class="btn btn-primary btn-sm fw-semibold me-1">Masuk</a>
+            <a href="regist.html" class="btn btn-outline-light btn-sm fw-semibold">Daftar</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Main Sidebar Container -->
+    <aside class="app-sidebar shadow" data-bs-theme="dark">
+      <div class="sidebar-brand">
+        <a href="index.html" class="brand-link">
+          <span class="brand-image d-inline-flex align-items-center justify-content-center rounded bg-white text-dark fw-bold" style="width: 32px; height: 32px;">
+            R
+          </span>
+          <span class="brand-text fw-semibold">Rental Cilacap</span>
+        </a>
+      </div>
+
+      <div class="sidebar-wrapper">
+        <div class="px-2 pt-3 pb-2">
+          <input
+            type="text"
+            id="sidebarSearchInput"
+            oninput="filterSidebarMenu()"
+            class="form-control form-control-sm bg-dark text-white border-secondary"
+            placeholder="Filter menu..."
+          />
+        </div>
+
+        <nav class="mt-1 px-2">
+          <ul id="sidebarMenuList" class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu">
+            <li class="nav-header text-uppercase small text-secondary">Menu Utama</li>
+
+            <li class="nav-item">
+              <a href="#" data-section="dashboard" onclick="navigateTo('dashboard'); return false;" class="nav-link sidebar-nav-item active">
+                <i class="nav-icon bi bi-speedometer2"></i>
+                <p>Dashboard</p>
+              </a>
+            </li>
+
+            <!-- Khusus Owner -->
+            <li id="navItemManageMotor" class="nav-item d-none">
+              <a href="#" data-section="manage_motor" onclick="navigateTo('manage_motor'); return false;" class="nav-link sidebar-nav-item">
+                <i class="nav-icon bi bi-bicycle"></i>
+                <p>Manage Motor</p>
+              </a>
+            </li>
+
+            <li id="navItemRekap" class="nav-item d-none">
+              <a href="#" data-section="rekap_pendapatan" onclick="navigateTo('rekap_pendapatan'); return false;" class="nav-link sidebar-nav-item">
+                <i class="nav-icon bi bi-cash-coin"></i>
+                <p>Rekap Pendapatan</p>
+              </a>
+            </li>
+
+            <li id="navItemKatalogOwner" class="nav-item d-none">
+              <a href="#" data-section="katalog_pelanggan" onclick="navigateTo('katalog_pelanggan'); return false;" class="nav-link sidebar-nav-item">
+                <i class="nav-icon bi bi-grid-3x3-gap"></i>
+                <p>Lihat Katalog Sewa</p>
+              </a>
+            </li>
+
+            <!-- Pelanggan & Owner yang login -->
+            <li id="navItemSewaSaya" class="nav-item d-none">
+              <a href="#" data-section="sewa_saya" onclick="navigateTo('sewa_saya'); return false;" class="nav-link sidebar-nav-item">
+                <i class="nav-icon bi bi-receipt"></i>
+                <p>Sewa Saya</p>
+              </a>
+            </li>
+
+            <li id="navHeaderAkun" class="nav-header text-uppercase small text-secondary mt-2">Akun</li>
+            <li id="navItemLoginLink" class="nav-item">
+              <a href="login.html" class="nav-link">
+                <i class="nav-icon bi bi-box-arrow-in-right"></i>
+                <p>Halaman Login</p>
+              </a>
+            </li>
+            <li id="navItemRegistLink" class="nav-item">
+              <a href="regist.html" class="nav-link">
+                <i class="nav-icon bi bi-person-plus"></i>
+                <p>Daftar Pelanggan</p>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- App Main Content -->
+    <main class="app-main">
+      <div class="app-content-header">
+        <div class="container-fluid">
+          <div class="row align-items-center">
+            <div class="col-sm-6">
+              <h3 class="mb-0 fw-bold" id="pageTitle">Dashboard</h3>
+            </div>
+            <div class="col-sm-6">
+              <ol class="breadcrumb float-sm-end mb-0">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item active" id="breadcrumbCurrent">Dashboard</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="app-content">
+        <div class="container-fluid">
+          <div id="dbAlertBox" class="alert alert-danger d-none" role="alert">
+            <h6 class="fw-bold mb-1"><i class="bi bi-exclamation-triangle-fill me-1"></i> Koneksi Database Belum Siap</h6>
+            <div id="dbAlertMsg" class="small"></div>
+          </div>
+
+          <!-- ==================== SECTION 1: DASHBOARD ==================== -->
+          <div id="sec_dashboard">
+            <!-- A. Dashboard OWNER -->
+            <div id="ownerDashboardPane" class="d-none">
+              <div class="row">
+                <div class="col-lg-3 col-6">
+                  <div class="small-box text-bg-primary">
+                    <div class="inner">
+                      <h3 id="kpiTotalOrders">0</h3>
+                      <p>Total Pesanan Sewa</p>
+                    </div>
+                    <i class="small-box-icon bi bi-cart-check"></i>
+                    <a href="#" onclick="navigateTo('rekap_pendapatan'); return false;" class="small-box-footer">
+                      More info <i class="bi bi-arrow-right-circle"></i>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="col-lg-3 col-6">
+                  <div class="small-box text-bg-success">
+                    <div class="inner">
+                      <h3 id="kpiAvailableMotors">0 / 0</h3>
+                      <p>Unit Motor Tersedia</p>
+                    </div>
+                    <i class="small-box-icon bi bi-bicycle"></i>
+                    <a href="#" onclick="navigateTo('manage_motor'); return false;" class="small-box-footer">
+                      More info <i class="bi bi-arrow-right-circle"></i>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="col-lg-3 col-6">
+                  <div class="small-box text-bg-warning">
+                    <div class="inner">
+                      <h3 id="kpiTotalPelanggan">0</h3>
+                      <p>Pelanggan Terdaftar</p>
+                    </div>
+                    <i class="small-box-icon bi bi-person-plus"></i>
+                    <a href="#" onclick="navigateTo('rekap_pendapatan'); return false;" class="small-box-footer">
+                      More info <i class="bi bi-arrow-right-circle"></i>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="col-lg-3 col-6">
+                  <div class="small-box text-bg-danger">
+                    <div class="inner">
+                      <h3 id="kpiTotalRevenue" style="font-size: 1.55rem;">Rp 0</h3>
+                      <p>Total Pendapatan</p>
+                    </div>
+                    <i class="small-box-icon bi bi-pie-chart"></i>
+                    <a href="#" onclick="navigateTo('rekap_pendapatan'); return false;" class="small-box-footer">
+                      More info <i class="bi bi-arrow-right-circle"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-lg-7 mb-4">
+                  <div class="card h-100">
+                    <div class="card-header">
+                      <h3 class="card-title fw-bold"><i class="bi bi-graph-up me-1 text-primary"></i> Grafik Pendapatan Sewa</h3>
+                    </div>
+                    <div class="card-body" style="height: 270px;">
+                      <canvas id="revenueLineChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-5 mb-4">
+                  <div class="card h-100">
+                    <div class="card-header">
+                      <h3 class="card-title fw-bold"><i class="bi bi-pie-chart-fill me-1 text-success"></i> Pendapatan per Kategori</h3>
+                    </div>
+                    <div class="card-body" style="height: 270px;">
+                      <canvas id="categoryDoughnutChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                  <h3 class="card-title fw-bold">Daftar Pesanan Sewa Pelanggan</h3>
+                </div>
+                <div class="card-body table-responsive p-0">
+                  <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Pelanggan</th>
+                        <th>Unit Motor</th>
+                        <th>Tanggal &amp; Durasi</th>
+                        <th>Total Biaya</th>
+                        <th>Status</th>
+                        <th class="text-end">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="ownerRecentOrdersBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- B. Dashboard PELANGGAN / Pengunjung -->
+            <div id="customerDashboardPane">
+              <div class="card bg-primary text-white mb-4 border-0 shadow-sm">
+                <div class="card-body p-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+                  <div>
+                    <h4 class="fw-bold mb-1">Selamat Datang di RentCap — Rental Motor Cilacap</h4>
+                    <p class="mb-0 opacity-75">
+                      Sewa motor matic maupun sport terawat di wilayah Cilacap. Silakan masuk atau daftar sebagai <strong>Pelanggan</strong> untuk memesan.
+                    </p>
+                  </div>
+                  <div id="heroGuestButtons" class="d-flex gap-2">
+                    <a href="login.html" class="btn btn-light text-primary fw-bold">Masuk</a>
+                    <a href="regist.html" class="btn btn-outline-light fw-bold">Daftar Pelanggan</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card mb-4">
+                <div class="card-body py-3">
+                  <div class="row g-2 align-items-center justify-content-between">
+                    <div class="col-md-7 d-flex flex-wrap gap-1">
+                      <button data-cat="Semua" onclick="setCategoryFilter('Semua')" class="btn btn-primary btn-sm cat-filter-btn">Semua</button>
+                      <button data-cat="Matic" onclick="setCategoryFilter('Matic')" class="btn btn-outline-secondary btn-sm cat-filter-btn">Matic</button>
+                      <button data-cat="Sport" onclick="setCategoryFilter('Sport')" class="btn btn-outline-secondary btn-sm cat-filter-btn">Sport</button>
+                      <button data-cat="Bebek/Manual" onclick="setCategoryFilter('Bebek/Manual')" class="btn btn-outline-secondary btn-sm cat-filter-btn">Bebek/Manual</button>
+                    </div>
+                    <div class="col-md-4">
+                      <input type="text" id="customerSearchInput" oninput="renderCatalogs()" class="form-control form-control-sm" placeholder="Cari motor atau plat nomor (R ...)..." />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row" id="customerCatalogGrid"></div>
+            </div>
+          </div>
+
+          <!-- ==================== SECTION 2: MANAGE MOTOR (OWNER) ==================== -->
+          <div id="sec_manage_motor" class="d-none">
+            <div class="card">
+              <div class="card-header d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                <h3 class="card-title fw-bold">Manajemen Motor RentCap</h3>
+                <div class="d-flex gap-2 ms-auto">
+                  <input type="text" id="manageMotorSearch" oninput="renderManageMotorTable()" class="form-control form-control-sm" placeholder="Cari unit / plat..." style="width: 200px;" />
+                  <button class="btn btn-primary btn-sm fw-semibold text-nowrap" onclick="openMotorFormModal()">
+                    <i class="bi bi-plus-circle me-1"></i> Tambah Motor
+                  </button>
+                </div>
+              </div>
+              <div class="card-body table-responsive p-0">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th style="width: 50px;">#</th>
+                      <th style="width: 70px;">Foto</th>
+                      <th>Nama Motor</th>
+                      <th>Kategori</th>
+                      <th>Plat Nomor</th>
+                      <th>Harga / Hari</th>
+                      <th>Status</th>
+                      <th class="text-end">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="manageMotorTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== SECTION 3: REKAP PENDAPATAN (OWNER) ==================== -->
+          <div id="sec_rekap_pendapatan" class="d-none">
+            <div class="row mb-3">
+              <div class="col-md-3 col-6 mb-3">
+                <div class="card border-start border-primary border-4 h-100">
+                  <div class="card-body">
+                    <div class="small text-muted fw-semibold">Total Omzet (Non-Batal)</div>
+                    <div class="fs-5 fw-bold text-primary mt-1" id="rekapTotalOmzet">Rp 0</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3 col-6 mb-3">
+                <div class="card border-start border-success border-4 h-100">
+                  <div class="card-body">
+                    <div class="small text-muted fw-semibold">Pendapatan Selesai</div>
+                    <div class="fs-5 fw-bold text-success mt-1" id="rekapSelesaiOmzet">Rp 0</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3 col-6 mb-3">
+                <div class="card border-start border-warning border-4 h-100">
+                  <div class="card-body">
+                    <div class="small text-muted fw-semibold">Transaksi Aktif / Pending</div>
+                    <div class="fs-5 fw-bold text-warning mt-1" id="rekapBerjalanOmzet">Rp 0</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3 col-6 mb-3">
+                <div class="card border-start border-dark border-4 h-100">
+                  <div class="card-body">
+                    <div class="small text-muted fw-semibold">Jumlah Transaksi</div>
+                    <div class="fs-5 fw-bold text-dark mt-1" id="rekapJumlahTransaksi">0 Transaksi</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                <h3 class="card-title fw-bold">Laporan Rekap Pendapatan</h3>
+                <div class="d-flex flex-wrap gap-2 ms-auto no-print">
+                  <input type="month" id="rekapFilterMonth" onchange="renderRekapPendapatan()" class="form-control form-control-sm" style="width: 165px;" title="Filter Bulan" />
+                  <select id="rekapFilterStatus" onchange="renderRekapPendapatan()" class="form-select form-select-sm" style="width: 185px;">
+                    <option value="Semua">Semua (Kecuali Batal)</option>
+                    <option value="Selesai">Selesai</option>
+                    <option value="Aktif">Aktif</option>
+                    <option value="Menunggu Konfirmasi">Menunggu Konfirmasi</option>
+                    <option value="Dibatalkan">Dibatalkan</option>
+                  </select>
+                  <button class="btn btn-success btn-sm fw-semibold" onclick="exportRekapCSV()">
+                    <i class="bi bi-file-earmark-spreadsheet me-1"></i> Export CSV
+                  </button>
+                  <button class="btn btn-outline-secondary btn-sm fw-semibold" onclick="window.print()">
+                    <i class="bi bi-printer me-1"></i> Cetak
+                  </button>
+                </div>
+              </div>
+              <div class="card-body table-responsive p-0">
+                <table class="table table-striped align-middle mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th>No</th>
+                      <th>Tanggal Sewa</th>
+                      <th>Pelanggan</th>
+                      <th>Unit Motor</th>
+                      <th>Durasi</th>
+                      <th>Status</th>
+                      <th class="text-end">Nominal</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rekapTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== SECTION 4: PREVIEW KATALOG (OWNER) ==================== -->
+          <div id="sec_katalog_pelanggan" class="d-none">
+            <div class="card mb-4">
+              <div class="card-body py-3">
+                <div class="row g-2 align-items-center justify-content-between">
+                  <div class="col-md-7 d-flex flex-wrap gap-1">
+                    <button data-cat="Semua" onclick="setCategoryFilter('Semua')" class="btn btn-primary btn-sm cat-filter-btn">Semua</button>
+                    <button data-cat="Matic" onclick="setCategoryFilter('Matic')" class="btn btn-outline-secondary btn-sm cat-filter-btn">Matic</button>
+                    <button data-cat="Sport" onclick="setCategoryFilter('Sport')" class="btn btn-outline-secondary btn-sm cat-filter-btn">Sport</button>
+                    <button data-cat="Bebek/Manual" onclick="setCategoryFilter('Bebek/Manual')" class="btn btn-outline-secondary btn-sm cat-filter-btn">Bebek/Manual</button>
+                  </div>
+                  <div class="col-md-4">
+                    <input type="text" id="ownerCatalogSearchInput" oninput="renderCatalogs()" class="form-control form-control-sm" placeholder="Cari motor atau plat nomor..." />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row" id="ownerPreviewCatalogGrid"></div>
+          </div>
+
+          <!-- ==================== SECTION 5: RIWAYAT SEWA SAYA (PELANGGAN) ==================== -->
+          <div id="sec_sewa_saya" class="d-none">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title fw-bold">Daftar Riwayat Sewa Saya</h3>
+              </div>
+              <div class="card-body table-responsive p-0">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th>#</th>
+                      <th>Unit Motor</th>
+                      <th>Tanggal Mulai</th>
+                      <th>Durasi</th>
+                      <th>Total Biaya</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="myRentalsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <div class="float-end d-none d-sm-inline">Cilacap, Jawa Tengah</div>
+      <strong>RentCap (Rental Cilacap).</strong>
+    </footer>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090;"></div>
+
+  <!-- MODAL FORM BOOKING SEWA -->
+  <div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Formulir Sewa Motor</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <form onsubmit="handleBookingSubmit(event)">
+          <div class="modal-body">
+            <input type="hidden" id="bookMotorId" />
+            <div class="alert alert-light border d-flex justify-content-between align-items-center py-2">
+              <span class="fw-bold" id="bookMotorTitle">-</span>
+              <span class="badge text-bg-primary" id="bookMotorRate">Rp 0/hari</span>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Nama Penyewa</label>
+              <input type="text" id="bookCustomerName" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Nomor WhatsApp / HP</label>
+              <input type="text" id="bookCustomerPhone" class="form-control" required />
+            </div>
+            <div class="row">
+              <div class="col-6 mb-3">
+                <label class="form-label small fw-semibold">Tanggal Mulai</label>
+                <input type="date" id="bookStartDate" class="form-control" required />
+              </div>
+              <div class="col-6 mb-3">
+                <label class="form-label small fw-semibold">Lama Sewa (Hari)</label>
+                <input type="number" id="bookDays" class="form-control" min="1" value="1" oninput="updateBookingEstimate()" required />
+              </div>
+            </div>
+            <div class="alert alert-primary d-flex justify-content-between align-items-center mb-0">
+              <span class="fw-semibold">Estimasi Total Biaya</span>
+              <span class="fs-5 fw-bold" id="bookTotalEstimate">Rp 0</span>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-primary fw-semibold">Konfirmasi Sewa</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH / EDIT MOTOR (OWNER) -->
+  <div class="modal fade" id="motorFormModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="motorFormModalTitle">Tambah Armada Motor</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <form onsubmit="handleSaveMotor(event)">
+          <div class="modal-body">
+            <input type="hidden" id="formMotorId" />
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Nama / Tipe Motor</label>
+              <input type="text" id="formMotorName" class="form-control" required placeholder="Contoh: Honda Vario 160" />
+            </div>
+            <div class="row">
+              <div class="col-6 mb-3">
+                <label class="form-label small fw-semibold">Kategori</label>
+                <select id="formMotorCategory" class="form-select">
+                  <option value="Matic">Matic</option>
+                  <option value="Sport">Sport</option>
+                  <option value="Bebek/Manual">Bebek/Manual</option>
+                </select>
+              </div>
+              <div class="col-6 mb-3">
+                <label class="form-label small fw-semibold">Plat Nomor</label>
+                <input type="text" id="formMotorPlate" class="form-control text-uppercase" required placeholder="R 1234 XX" />
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-6 mb-3">
+                <label class="form-label small fw-semibold">Harga Sewa / Hari (Rp)</label>
+                <input type="number" id="formMotorPrice" class="form-control" min="1000" step="1000" required placeholder="95000" />
+              </div>
+              <div class="col-6 mb-3">
+                <label class="form-label small fw-semibold">Status Unit</label>
+                <select id="formMotorStatus" class="form-select">
+                  <option value="Tersedia">Tersedia</option>
+                  <option value="Disewa">Disewa</option>
+                  <option value="Perawatan">Perawatan</option>
+                </select>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">URL Foto Motor (Opsional)</label>
+              <input type="url" id="formMotorImage" class="form-control" placeholder="https://..." />
+            </div>
+            <div class="mb-0">
+              <label class="form-label small fw-semibold">Deskripsi Singkat</label>
+              <textarea id="formMotorDesc" class="form-control" rows="2" placeholder="Keterangan kondisi unit, kelengkapan helm/jas hujan..."></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-primary fw-semibold">Simpan Unit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/admin-lte@4.0.0-beta3/dist/js/adminlte.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
