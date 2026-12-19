@@ -23,7 +23,7 @@ try {
         respond_json(200, ['ok' => true, 'message' => 'Unit motor berhasil dihapus.']);
     }
 
-    // Simpan (Tambah baru atau Edit)
+    
     $id = isset($data['id']) && $data['id'] !== '' ? (int)$data['id'] : 0;
     $name = trim((string)($data['name'] ?? ''));
     $category = trim((string)($data['category'] ?? 'Matic'));
