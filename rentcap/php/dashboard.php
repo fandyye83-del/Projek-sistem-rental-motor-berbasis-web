@@ -3,7 +3,6 @@ require_once __DIR__ . '/config.php';
 
 $user = current_user();
 
-// Ambil daftar seluruh armada motor
 $motors = [];
 $resMotors = $conn->query("SELECT id, name, category, plate_number, price_per_day, status, description, image_url, created_at FROM motors ORDER BY id ASC");
 while ($row = $resMotors->fetch_assoc()) {
@@ -12,7 +11,6 @@ while ($row = $resMotors->fetch_assoc()) {
     $motors[] = $row;
 }
 
-// Ambil transaksi sesuai role (owner: semua transaksi; pelanggan: transaksi miliknya sendiri)
 $rentals = [];
 if ($user && $user['role'] === 'owner') {
     $resRentals = $conn->query("
