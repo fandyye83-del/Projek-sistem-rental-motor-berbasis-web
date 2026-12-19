@@ -21,7 +21,6 @@ function fillDemoLogin(role) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Handler halaman login.html -> php/login.php
   const loginForm = document.getElementById('loginPageForm');
   if (loginForm) {
     loginForm.addEventListener('submit', async (e) => {
@@ -53,7 +52,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Handler halaman regist.html -> php/regist.php
   const registForm = document.getElementById('registPageForm');
   if (registForm) {
     registForm.addEventListener('submit', async (e) => {
