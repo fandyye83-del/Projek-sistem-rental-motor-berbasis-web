@@ -12,7 +12,6 @@
 </head>
 <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
   <div class="app-wrapper">
-    <!-- Top Navbar -->
     <nav class="app-header navbar navbar-expand">
       <div class="container-fluid">
         <ul class="navbar-nav">
@@ -41,7 +40,6 @@
       </div>
     </nav>
 
-    <!-- Main Sidebar Container -->
     <aside class="app-sidebar shadow" data-bs-theme="dark">
       <div class="sidebar-brand">
         <a href="index.html" class="brand-link">
@@ -74,7 +72,6 @@
               </a>
             </li>
 
-            <!-- Khusus Owner -->
             <li id="navItemManageMotor" class="nav-item d-none">
               <a href="#" data-section="manage_motor" onclick="navigateTo('manage_motor'); return false;" class="nav-link sidebar-nav-item">
                 <i class="nav-icon bi bi-bicycle"></i>
@@ -96,7 +93,6 @@
               </a>
             </li>
 
-            <!-- Pelanggan & Owner yang login -->
             <li id="navItemSewaSaya" class="nav-item d-none">
               <a href="#" data-section="sewa_saya" onclick="navigateTo('sewa_saya'); return false;" class="nav-link sidebar-nav-item">
                 <i class="nav-icon bi bi-receipt"></i>
@@ -122,7 +118,6 @@
       </div>
     </aside>
 
-    <!-- App Main Content -->
     <main class="app-main">
       <div class="app-content-header">
         <div class="container-fluid">
@@ -147,9 +142,7 @@
             <div id="dbAlertMsg" class="small"></div>
           </div>
 
-          <!-- ==================== SECTION 1: DASHBOARD ==================== -->
           <div id="sec_dashboard">
-            <!-- A. Dashboard OWNER -->
             <div id="ownerDashboardPane" class="d-none">
               <div class="row">
                 <div class="col-lg-3 col-6">
@@ -251,7 +244,6 @@
               </div>
             </div>
 
-            <!-- B. Dashboard PELANGGAN / Pengunjung -->
             <div id="customerDashboardPane">
               <div class="card bg-primary text-white mb-4 border-0 shadow-sm">
                 <div class="card-body p-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
@@ -320,7 +312,6 @@
             </div>
           </div>
 
-          <!-- ==================== SECTION 3: REKAP PENDAPATAN (OWNER) ==================== -->
           <div id="sec_rekap_pendapatan" class="d-none">
             <div class="row mb-3">
               <div class="col-md-3 col-6 mb-3">
@@ -396,7 +387,6 @@
             </div>
           </div>
 
-          <!-- ==================== SECTION 4: PREVIEW KATALOG (OWNER) ==================== -->
           <div id="sec_katalog_pelanggan" class="d-none">
             <div class="card mb-4">
               <div class="card-body py-3">
@@ -416,7 +406,6 @@
             <div class="row" id="ownerPreviewCatalogGrid"></div>
           </div>
 
-          <!-- ==================== SECTION 5: RIWAYAT SEWA SAYA (PELANGGAN) ==================== -->
           <div id="sec_sewa_saya" class="d-none">
             <div class="card">
               <div class="card-header">
@@ -449,10 +438,8 @@
     </footer>
   </div>
 
-  <!-- Toast Container -->
   <div id="toastContainer" class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090;"></div>
 
-  <!-- MODAL FORM BOOKING SEWA -->
   <div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
@@ -500,7 +487,6 @@
     </div>
   </div>
 
-  <!-- MODAL TAMBAH / EDIT MOTOR (OWNER) -->
   <div class="modal fade" id="motorFormModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
