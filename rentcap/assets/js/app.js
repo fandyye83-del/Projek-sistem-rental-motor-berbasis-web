@@ -142,7 +142,6 @@ function applyRoleUI() {
     `;
   }
 
-  // Sidebar menu visibility
   document.getElementById('navItemManageMotor').classList.toggle('d-none', !isOwner);
   document.getElementById('navItemRekap').classList.toggle('d-none', !isOwner);
   document.getElementById('navItemKatalogOwner').classList.toggle('d-none', !isOwner);
@@ -185,7 +184,7 @@ async function loadDashboardData() {
   }
 }
 
-// Katalog Motor
+
 function setCategoryFilter(cat) {
   state.selectedCategory = cat;
   document.querySelectorAll('.cat-filter-btn').forEach(btn => {
@@ -261,7 +260,6 @@ function renderCatalogs() {
   renderCatalogCards('ownerPreviewCatalogGrid', 'ownerCatalogSearchInput');
 }
 
-// Booking Pelanggan -> php/rental.php
 function onClickSewa(motorId) {
   if (!state.user) {
     window.location.href = 'login.html';
@@ -319,7 +317,6 @@ async function handleBookingSubmit(e) {
   }
 }
 
-// Riwayat Sewa Pelanggan
 function renderMyRentals() {
   const tbody = document.getElementById('myRentalsTableBody');
   if (!tbody) return;
@@ -342,7 +339,6 @@ function renderMyRentals() {
   `).join('');
 }
 
-// Dashboard Owner
 function renderOwnerDashboard() {
   if (!state.user || state.user.role !== 'owner') return;
 
@@ -479,7 +475,6 @@ async function changeRentalStatus(id, status) {
   }
 }
 
-// Manage Motor -> php/manage_motor.php
 function renderManageMotorTable() {
   const tbody = document.getElementById('manageMotorTableBody');
   if (!tbody) return;
@@ -587,7 +582,7 @@ async function deleteMotorUnit(id, name) {
   }
 }
 
-// Rekap Pendapatan
+
 function renderRekapPendapatan() {
   const tbody = document.getElementById('rekapTableBody');
   if (!tbody) return;
