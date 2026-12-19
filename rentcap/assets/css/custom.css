@@ -1,4 +1,4 @@
-/* RentCap Custom Styling — AdminLTE 4 Inspired Theme */
+
 :root {
   --rc-sidebar-bg: #212529;
   --rc-sidebar-border: #343a40;
@@ -11,7 +11,6 @@ body {
   font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-/* Navbar & Sidebar Dark matching screenshot */
 .app-header.navbar {
   background-color: var(--rc-topbar-bg) !important;
   border-bottom: 1px solid var(--rc-sidebar-border);
@@ -47,7 +46,6 @@ body {
   font-weight: 600;
 }
 
-/* AdminLTE Small Boxes (4 KPI Cards) */
 .small-box {
   border-radius: 0.65rem;
   position: relative;
@@ -109,7 +107,6 @@ body {
   color: #fff;
 }
 
-/* Motor Catalog Card */
 .motor-card {
   border: 1px solid #e2e8f0;
   border-radius: 0.75rem;
@@ -130,7 +127,6 @@ body {
   background-color: #e9ecef;
 }
 
-/* Print styling untuk Rekap Pendapatan */
 @media print {
   .app-header,
   .app-sidebar,
