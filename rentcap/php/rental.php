@@ -9,7 +9,6 @@ $data = get_json_input();
 $action = $data['action'] ?? ($_GET['action'] ?? 'create');
 
 try {
-    // 1. Buat Pesanan Sewa (Pelanggan / Owner yang login)
     if ($action === 'create') {
         $user = require_login();
         $motorId = (int)($data['motor_id'] ?? 0);
@@ -65,7 +64,7 @@ try {
         ]);
     }
 
-    // 2. Update Status Transaksi (Khusus Owner)
+   
     if ($action === 'update_status') {
         require_owner();
         $rentalId = (int)($data['id'] ?? 0);
